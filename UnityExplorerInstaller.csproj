@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>UnityExplorerInstaller</AssemblyName>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <RootNamespace>UnityExplorerInstaller</RootNamespace>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <!-- The zips aren't in git. They get downloaded into BepInEx_data on first build, then embedded in the exe. -->
+  <ItemGroup>
+    <DataZip Include="BepInEx_data/BepInEx_win_x64_5.4.23.6.zip" Url="https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip" />
+    <DataZip Include="BepInEx_data/BepInEx_win_x86_5.4.23.6.zip" Url="https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x86_5.4.23.6.zip" />
+    <DataZip Include="BepInEx_data/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip" Url="https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip" />
+    <DataZip Include="BepInEx_data/BepInEx-Unity.IL2CPP-win-x86-6.0.0-pre.2.zip" Url="https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.IL2CPP-win-x86-6.0.0-pre.2.zip" />
+    <DataZip Include="BepInEx_data/UnityExplorer.BepInEx5.Mono.zip" Url="https://github.com/sinai-dev/UnityExplorer/releases/download/4.9.0/UnityExplorer.BepInEx5.Mono.zip" />
+    <DataZip Include="BepInEx_data/UnityExplorer.BepInEx.IL2CPP.zip" Url="https://github.com/sinai-dev/UnityExplorer/releases/download/4.9.0/UnityExplorer.BepInEx.IL2CPP.zip" />
+  </ItemGroup>
+
+  <Target Name="FetchZips" BeforeTargets="AssignTargetPaths">
+    <MakeDir Directories="BepInEx_data" />
+    <DownloadFile Condition="!Exists('%(DataZip.Identity)')" SourceUrl="%(DataZip.Url)" DestinationFolder="BepInEx_data" />
+    <ItemGroup>
+      <EmbeddedResource Include="@(DataZip)" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+  </Target>
+</Project>
