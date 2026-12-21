@@ -5,6 +5,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
     <AssemblyName>UnityExplorerInstaller</AssemblyName>
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <RootNamespace>UnityExplorerInstaller</RootNamespace>
